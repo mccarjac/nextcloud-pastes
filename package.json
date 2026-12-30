@@ -32,5 +32,9 @@
     "vite": "^7.3.6"
   },
   "description": "A pastebin for Nextcloud",
-  "author": "Jacob McCarthy <mccarjac@proton.me>"
+  "author": "Jacob McCarthy <mccarjac@proton.me>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mccarjac/nextcloud-pastes.git"
+  }
 }

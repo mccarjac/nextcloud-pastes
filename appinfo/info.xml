@@ -11,9 +11,12 @@
 - Syntax highlighting, rendered Markdown and a raw view]]></description>
 	<version>0.1.2</version>
 	<licence>agpl</licence>
-	<author>Jacob McCarthy</author>
+	<author mail="mccarjac@proton.me">Jacob McCarthy</author>
 	<namespace>Pastes</namespace>
 	<category>tools</category>
+	<website>https://github.com/mccarjac/nextcloud-pastes</website>
+	<bugs>https://github.com/mccarjac/nextcloud-pastes/issues</bugs>
+	<repository type="git">https://github.com/mccarjac/nextcloud-pastes.git</repository>
 	<dependencies>
 		<nextcloud min-version="35" max-version="35"/>
 	</dependencies>
