@@ -1,0 +1,9 @@
+{
+	"name": "mccarjac/nextcloud-pastes",
+	"description": "A pastebin for Nextcloud",
+	"license": "AGPL-3.0-or-later",
+	"autoload": {"psr-4": {"OCA\\Pastes\\": "lib/"}},
+	"autoload-dev": {"psr-4": {"OCA\\Pastes\\Tests\\": "tests/", "OCP\\": "vendor/nextcloud/ocp/OCP/"}},
+	"require-dev": {"phpunit/phpunit": "^11.5", "nextcloud/ocp": "dev-stable35"},
+	"config": {"platform": {"php": "8.3"}}
+}

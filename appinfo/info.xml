@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>pastes</id>
+	<name>Pastes</name>
+	<summary>A pastebin: share text and code by link</summary>
+	<description><![CDATA[Paste text or code and share it by link.
+
+- Private, limited to specific users and groups, protected by a password, or public
+- Optional expiration and burn after reading
+- Syntax highlighting, rendered Markdown and a raw view]]></description>
+	<version>0.1.1</version>
+	<licence>agpl</licence>
+	<author>Jacob McCarthy</author>
+	<namespace>Pastes</namespace>
+	<category>tools</category>
+	<dependencies>
+		<nextcloud min-version="35" max-version="35"/>
+	</dependencies>
+	<background-jobs>
+		<job>OCA\Pastes\BackgroundJob\ExpireJob</job>
+	</background-jobs>
+	<navigations>
+		<navigation>
+			<name>Pastes</name>
+			<route>pastes.page.index</route>
+			<icon>app.svg</icon>
+		</navigation>
+	</navigations>
+</info>
