@@ -21,11 +21,15 @@ const token = loadState('pastes', 'token')
 </script>
 
 <style scoped lang="scss">
+:global(#pastes) {
+	width: 100%;
+}
+
 .public-paste {
 	margin: 20px auto 80px;
 	padding: 20px 24px;
 	width: min(1100px, calc(100% - 24px));
-	align-self: flex-start;
+	box-sizing: border-box;
 	color: var(--color-main-text);
 	background: var(--color-main-background);
 	border-radius: var(--border-radius-container-large, 12px);

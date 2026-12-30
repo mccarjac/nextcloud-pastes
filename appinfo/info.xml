@@ -9,7 +9,7 @@
 - Private, limited to specific users and groups, protected by a password, or public
 - Optional expiration and burn after reading
 - Syntax highlighting, rendered Markdown and a raw view]]></description>
-	<version>0.1.1</version>
+	<version>0.1.2</version>
 	<licence>agpl</licence>
 	<author>Jacob McCarthy</author>
 	<namespace>Pastes</namespace>

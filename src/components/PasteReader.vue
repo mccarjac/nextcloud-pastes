@@ -103,7 +103,7 @@ async function open() {
 	flex-direction: column;
 	gap: 12px;
 	max-width: 420px;
-	margin: 10vh auto;
+	margin: 4vh auto;
 
 	h2 {
 		margin: 0;

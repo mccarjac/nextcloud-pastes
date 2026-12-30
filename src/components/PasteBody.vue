@@ -7,7 +7,7 @@
 			<p class="meta">
 				<span v-for="(m, i) in meta" :key="i">{{ m }}</span>
 			</p>
-			<div class="actions">
+			<div class="button-row">
 				<NcButton v-if="isMarkdown" @click="rendered = !rendered">
 					{{ rendered ? t('pastes', 'Show source') : t('pastes', 'Show rendered') }}
 				</NcButton>
@@ -153,7 +153,7 @@ h2 {
 	}
 }
 
-.actions {
+.button-row {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;

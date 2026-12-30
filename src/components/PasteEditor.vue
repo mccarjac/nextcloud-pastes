@@ -60,7 +60,7 @@
 			{{ t('pastes', 'Burn after reading') }}
 			<span class="hint">{{ t('pastes', 'Deleted once someone other than you opens it') }}</span>
 		</NcCheckboxRadioSwitch>
-		<div class="actions">
+		<div class="button-row">
 			<NcButton type="submit" variant="primary" :disabled="!valid || saving">
 				{{ id ? t('pastes', 'Save') : t('pastes', 'Create paste') }}
 			</NcButton>
@@ -214,7 +214,7 @@ async function save() {
 }
 
 .row,
-.actions {
+.button-row {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 12px;
