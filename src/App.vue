@@ -13,7 +13,7 @@
 						:key="item.id"
 						:name="item.title || t('pastes', 'Untitled')"
 						:title="VISIBILITY_LABELS[item.visibility]"
-						:active="item.token === token"
+						:active="!showSupport && item.token === token"
 						:href="'#/' + item.token">
 						<template #icon>
 							<component :is="ICONS[item.visibility]" :size="20" />
@@ -21,10 +21,23 @@
 					</NcAppNavigationItem>
 				</template>
 			</template>
+			<template #footer>
+				<ul class="nav-footer">
+					<NcAppNavigationItem :name="t('pastes', 'Support the project')"
+						:active="showSupport"
+						href="#/support">
+						<template #icon>
+							<HeartOutline :size="20" />
+						</template>
+					</NcAppNavigationItem>
+				</ul>
+			</template>
 		</NcAppNavigation>
 
 		<NcAppContent>
-			<div class="page">
+			<SupportView v-if="showSupport" />
+			<!-- Only hidden, so that an unsaved paste is still there afterwards. -->
+			<div v-show="!showSupport" class="page">
 				<PasteEditor v-if="!token" :key="'new' + draft" @saved="onSaved" />
 				<PasteEditor v-else-if="editing && ownedId"
 					:id="ownedId"
@@ -83,12 +96,14 @@ import NcContent from '@nextcloud/vue/components/NcContent'
 import NcDialog from '@nextcloud/vue/components/NcDialog'
 import AccountGroup from 'vue-material-design-icons/AccountGroup.vue'
 import Earth from 'vue-material-design-icons/Earth.vue'
+import HeartOutline from 'vue-material-design-icons/HeartOutline.vue'
 import KeyVariant from 'vue-material-design-icons/KeyVariant.vue'
 import LinkVariant from 'vue-material-design-icons/LinkVariant.vue'
 import Lock from 'vue-material-design-icons/Lock.vue'
 import Plus from 'vue-material-design-icons/Plus.vue'
 import PasteEditor from './components/PasteEditor.vue'
 import PasteReader from './components/PasteReader.vue'
+import SupportView from './components/SupportView.vue'
 import { api, errorMessage, pasteLink, VISIBILITY_LABELS } from './api.js'
 
 const ICONS = { private: Lock, restricted: AccountGroup, password: KeyVariant, public: Earth }
@@ -97,6 +112,7 @@ const lists = ref({ mine: [], shared: [] })
 const loading = ref(true)
 const token = ref(null)
 const editing = ref(false)
+const showSupport = ref(false)
 const draft = ref(0)
 const confirming = ref(false)
 
@@ -107,7 +123,12 @@ const groups = computed(() => [
 const ownedId = computed(() => lists.value.mine.find((p) => p.token === token.value)?.id ?? null)
 
 // #/<token> shows a paste, #/<token>/edit edits it, anything else starts a new one.
+// #/support shows the support page over whichever of these was open.
 function readHash() {
+	showSupport.value = window.location.hash === '#/support'
+	if (showSupport.value) {
+		return
+	}
 	const m = window.location.hash.match(/^#\/([A-Za-z0-9]+)(\/edit)?$/)
 	token.value = m ? m[1] : null
 	editing.value = !!m?.[2]
@@ -116,7 +137,10 @@ const go = (path) => {
 	window.location.hash = '#' + path
 }
 function startNew() {
-	draft.value++
+	// From the support page, this returns to an unsaved new paste instead of clearing it.
+	if (!showSupport.value) {
+		draft.value++
+	}
 	go('/')
 }
 
@@ -174,6 +198,10 @@ onUnmounted(() => window.removeEventListener('hashchange', readHash))
 	max-width: 1100px;
 	margin: 0 auto;
 	padding: 56px 20px 60px;
+}
+
+.nav-footer {
+	padding: var(--app-navigation-padding, 8px);
 }
 
 .link {
