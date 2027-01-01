@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A "Support the project" page with links to support development
+
 ## 0.1.2 - 2026-12-30
 
 First version.
